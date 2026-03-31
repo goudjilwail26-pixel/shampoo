@@ -72,8 +72,8 @@
             </div>
             <div class="relative mt-8 lg:mt-0" data-aos="zoom-in" data-aos-delay="200">
                 <div class="absolute inset-0 bg-[#a3d133] rounded-full blur-[100px] opacity-20"></div>
-                <img src="assets/hero.jpeg" alt="Nature Seven Green Shampoo Bar"
-                    class="relative z-10 hero-image w-full max-w-[450px] mx-auto drop-shadow-2xl rounded-3xl object-cover hover:scale-105 transition-transform duration-500">
+                <img src="./assets/hero.jpeg" data-file="hero.jpeg" alt="Nature Seven Green Shampoo Bar"
+                    class="deploy-image relative z-10 hero-image w-full max-w-[450px] mx-auto drop-shadow-2xl rounded-3xl object-cover hover:scale-105 transition-transform duration-500">
             </div>
         </div>
     </section>
@@ -85,7 +85,8 @@
             </h2>
             <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-up"
                 data-aos-delay="200">
-                <img src="assets/before-after.jpeg" alt="Hair Before and After" class="w-full object-cover">
+                <img src="./assets/before-after.jpeg" data-file="before-after.jpeg" alt="Hair Before and After"
+                    class="deploy-image w-full object-cover">
             </div>
         </div>
     </section>
@@ -182,8 +183,8 @@
                     </ul>
                 </div>
                 <div data-aos="fade-left" class="relative group">
-                    <img src="assets/application.jpeg" alt="Shampoo Application"
-                        class="w-full rounded-2xl shadow-lg border-2 border-white object-cover">
+                    <img src="./assets/application.jpeg" data-file="application.jpeg" alt="Shampoo Application"
+                        class="deploy-image w-full rounded-2xl shadow-lg border-2 border-white object-cover">
                     <!-- Placeholder for video if needed -->
                 </div>
             </div>
@@ -361,6 +362,30 @@
                     behavior: 'smooth'
                 });
             });
+        });
+
+        // Deployment-safe image fallback loader:
+        // tries multiple common static paths across hosts (subpath/root upload).
+        document.querySelectorAll('.deploy-image').forEach((img) => {
+            const fileName = img.dataset.file;
+            if (!fileName) return;
+
+            const candidates = [
+                `./assets/${fileName}`,
+                `assets/${fileName}`,
+                `/assets/${fileName}`,
+                `./${fileName}`,
+                fileName
+            ];
+
+            let attemptIndex = 0;
+            img.onerror = function () {
+                attemptIndex += 1;
+                if (attemptIndex < candidates.length) {
+                    img.src = candidates[attemptIndex];
+                }
+            };
+            img.src = candidates[0];
         });
     </script>
 </body>
