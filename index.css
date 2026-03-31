@@ -1,0 +1,65 @@
+/* Custom Styles for Nature Seven Green */
+
+:root {
+    --primary: #1a3d1d;
+    --secondary: #a3d133;
+    --accent: #fbf8ef;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 209, 51, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(163, 209, 51, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 209, 51, 0); }
+}
+
+.btn-pulse {
+    animation: pulse 2s infinite;
+}
+
+.btn-pulse:active {
+    animation: none;
+    transform: scale(0.95);
+}
+
+.hero-image {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-image:hover {
+    transform: translateY(-10px) rotate(2deg);
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* RTL Adjustments */
+[dir="rtl"] .mr-4 { margin-right: 0; margin-left: 1rem; }
+[dir="rtl"] .pr-2 { padding-right: 0; padding-left: 0.5rem; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--accent);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .text-7xl { font-size: 3rem; }
+    .pt-24 { padding-top: 5rem; }
+}
